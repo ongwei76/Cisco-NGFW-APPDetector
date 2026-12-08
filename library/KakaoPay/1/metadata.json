@@ -1,0 +1,25 @@
+{
+  "app_name": "KakaoPay",
+  "version": 1,
+  "lua_path": "library/KakaoPay/1/KakaoPay.lua",
+  "sha256": "df4e647e368e16b2b0fb4499b61ee443b0d7a818dce82ed4ff1fccd397ce0bec",
+  "size": 1376,
+  "nickname": "NGFW Maintainer",
+  "fmc_version": "10.0.1",
+  "tool_version": "1.1.1",
+  "notes": "Android app · South Korea market top 50 / 安卓应用 · 韩国市场 Top 50：KakaoPay (카카오페이) Android（com.kakaopay.app）。安卓模拟器 API 34 + adb root tcpdump 采集；规则：*.kakaopay.com / *.kakaopaysec.com。FMC 10.0.1 实测命中 40 条。",
+  "review_note": "Android app, South Korea market top 50 batch: FMC 10.0.1 verified",
+  "category": "financial",
+  "risk": 2,
+  "business_relevance": 2,
+  "submitted_at": "2026-12-08T14:41:34+00:00",
+  "published_at": "2026-12-08T15:47:03+00:00",
+  "host_patterns": [
+    "pay-api-gw.kakaopay.com",
+    "monitoring-pgw.kakaopay.com",
+    "fatman-external-sdk.kakaopaysec.com",
+    "moat.kakaopay.com",
+    "kakaopay.com",
+    "kakaopaysec.com"
+  ]
+}
