@@ -1,0 +1,23 @@
+{
+  "app_name": "TVING",
+  "version": 1,
+  "lua_path": "library/TVING/1/TVING.lua",
+  "sha256": "7f28cfbd4a73b89e5de638053866742e98a1f09e2e0fa05084af69b307b10925",
+  "size": 1280,
+  "nickname": "NGFW Maintainer",
+  "fmc_version": "10.0.1",
+  "tool_version": "1.1.1",
+  "notes": "Android app · South Korea market top 50 / 安卓应用 · 韩国市场 Top 50：TVING Android（net.cj.cjhv.gs.tving）。安卓模拟器 API 34 + adb root tcpdump 采集；规则：*.tving.com。FMC 10.0.1 实测命中 4 条。",
+  "review_note": "Android app, South Korea market top 50 batch: FMC 10.0.1 verified",
+  "category": "multimedia (tv/video)",
+  "risk": 2,
+  "business_relevance": 2,
+  "submitted_at": "2026-12-08T14:43:35+00:00",
+  "published_at": "2026-12-08T15:49:04+00:00",
+  "host_patterns": [
+    "gw.tving.com",
+    "platform-gw.tving.com",
+    "mas.tving.com",
+    "tving.com"
+  ]
+}
