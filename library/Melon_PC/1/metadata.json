@@ -1,0 +1,21 @@
+{
+  "app_name": "Melon_PC",
+  "version": 1,
+  "lua_path": "library/Melon_PC/1/Melon_PC.lua",
+  "sha256": "169cd98902ab8b2608f376c8f8f907e6f7d349a485f119b3d02ba19dcdda4a14",
+  "size": 1235,
+  "nickname": "NGFW Maintainer",
+  "fmc_version": "10.0.1",
+  "tool_version": "1.1.1",
+  "notes": "Windows desktop app · South Korea market top 30 / Windows 桌面应用 · 韩国市场 Top 30：Melon PC player Windows 桌面客户端（进程 Melon Player.exe）。Windows 10 VM 上运行，App Detector 进程关联采集；规则：*.melon.co.kr。FMC 10.0.1 实测命中 3 条。",
+  "review_note": "Windows desktop app, South Korea market top 30 batch: FMC 10.0.1 verified",
+  "category": "multimedia (music/audio)",
+  "risk": 2,
+  "business_relevance": 2,
+  "submitted_at": "2026-12-08T14:44:29+00:00",
+  "published_at": "2026-12-08T15:49:58+00:00",
+  "host_patterns": [
+    "static.melon.co.kr",
+    "melon.co.kr"
+  ]
+}
