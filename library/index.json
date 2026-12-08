@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-08T15:48:00+00:00",
+  "updated_at": "2026-12-08T15:48:08+00:00",
   "entries": [
     {
       "app_name": "AFK_Arena",
@@ -1707,6 +1707,26 @@
         "wnm-api.webtoon.com",
         "comic.naver.com",
         "webtoon.com"
+      ]
+    },
+    {
+      "app_name": "NH_Kong",
+      "version": 1,
+      "lua_path": "library/NH_Kong/1/NH_Kong.lua",
+      "sha256": "3c0a17811f872575bb3bf80e54c7ba6c79ce0d7886c548b75077605e43ab5383",
+      "size": 1223,
+      "nickname": "NGFW Maintainer",
+      "fmc_version": "10.0.1",
+      "tool_version": "1.1.1",
+      "notes": "Android app · South Korea market top 50 / 安卓应用 · 韩国市场 Top 50：NH Kong Bank (NH콕뱅크) Android（nh.smart.nhcok）。安卓模拟器 API 34 + adb root tcpdump 采集；规则：nhcokbank.nonghyup.com。FMC 10.0.1 实测命中 22 条。",
+      "review_note": "Android app, South Korea market top 50 batch: FMC 10.0.1 verified",
+      "category": "financial",
+      "risk": 2,
+      "business_relevance": 2,
+      "submitted_at": "2026-12-08T14:42:39+00:00",
+      "published_at": "2026-12-08T15:48:08+00:00",
+      "host_patterns": [
+        "nhcokbank.nonghyup.com"
       ]
     },
     {
