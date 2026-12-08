@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-08T15:48:31+00:00",
+  "updated_at": "2026-12-08T15:48:39+00:00",
   "entries": [
     {
       "app_name": "AFK_Arena",
@@ -2006,6 +2006,30 @@
         "img.shein.com",
         "shein.com",
         "ltwebstatic.com"
+      ]
+    },
+    {
+      "app_name": "SOL_Pay",
+      "version": 1,
+      "lua_path": "library/SOL_Pay/1/SOL_Pay.lua",
+      "sha256": "32474eb88289fb4f0f34c95ece050d63bf5d99f953c651a9a608912c9a1c030d",
+      "size": 1356,
+      "nickname": "NGFW Maintainer",
+      "fmc_version": "10.0.1",
+      "tool_version": "1.1.1",
+      "notes": "Android app · South Korea market top 50 / 安卓应用 · 韩国市场 Top 50：Shinhan SOL Pay (신한 SOL페이) Android（com.shcard.smartpay）。安卓模拟器 API 34 + adb root tcpdump 采集；规则：*.shinhancard.com。FMC 10.0.1 实测命中 66 条。",
+      "review_note": "Android app, South Korea market top 50 batch: FMC 10.0.1 verified",
+      "category": "financial",
+      "risk": 2,
+      "business_relevance": 2,
+      "submitted_at": "2026-12-08T14:43:10+00:00",
+      "published_at": "2026-12-08T15:48:39+00:00",
+      "host_patterns": [
+        "prd-native.sentry.shinhancard.com",
+        "wcl.shinhancard.com",
+        "sol.pay.shinhancard.com",
+        "flowcontrol.shinhancard.com",
+        "shinhancard.com"
       ]
     },
     {
