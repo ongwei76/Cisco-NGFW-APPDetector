@@ -1,0 +1,28 @@
+{
+  "app_name": "Woori_WON",
+  "version": 1,
+  "lua_path": "library/Woori_WON/1/Woori_WON.lua",
+  "sha256": "0959ca6dcb38081deba91101cd6226f246bac859984d2c1b43f514429cdc4301",
+  "size": 1442,
+  "nickname": "NGFW Maintainer",
+  "fmc_version": "10.0.1",
+  "tool_version": "1.1.1",
+  "notes": "Android app · South Korea market top 50 / 安卓应用 · 韩国市场 Top 50：Woori WON Banking (우리WON뱅킹) Android（com.wooribank.smart.npib）。安卓模拟器 API 34 + adb root tcpdump 采集；规则：*.wooribank.com。FMC 10.0.1 实测命中 152 条。",
+  "review_note": "Android app, South Korea market top 50 batch: FMC 10.0.1 verified",
+  "category": "financial",
+  "risk": 2,
+  "business_relevance": 2,
+  "submitted_at": "2026-12-08T14:43:44+00:00",
+  "published_at": "2026-12-08T15:49:13+00:00",
+  "host_patterns": [
+    "nwon.wooribank.com",
+    "nimg.wooribank.com",
+    "wcdplp.wooribank.com",
+    "mapm.wooribank.com",
+    "www.wooribank.com",
+    "ipcs.wooribank.com",
+    "satn.wooribank.com",
+    "appsec.wooribank.com",
+    "wooribank.com"
+  ]
+}
