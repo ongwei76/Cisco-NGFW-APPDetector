@@ -1,0 +1,33 @@
+{
+  "app_name": "Elevenst",
+  "version": 1,
+  "lua_path": "library/Elevenst/1/Elevenst.lua",
+  "sha256": "c7625ddda204db07f30513b70eb4307f900721c5b531e8098bbec9a982daaebb",
+  "size": 1511,
+  "nickname": "NGFW Maintainer",
+  "fmc_version": "10.0.1",
+  "tool_version": "1.1.1",
+  "notes": "Android app · South Korea market top 50 / 安卓应用 · 韩国市场 Top 50：11st (11번가) Android（com.elevenst）。安卓模拟器 API 34 + adb root tcpdump 采集；规则：*.011st.com / *.11st.co.kr。FMC 10.0.1 实测命中 100 条。",
+  "review_note": "Android app, South Korea market top 50 batch: FMC 10.0.1 verified",
+  "category": "shopping",
+  "risk": 2,
+  "business_relevance": 2,
+  "submitted_at": "2026-12-08T14:40:53+00:00",
+  "published_at": "2026-12-08T15:46:22+00:00",
+  "host_patterns": [
+    "c.m.011st.com",
+    "cdn.011st.com",
+    "apis.11st.co.kr",
+    "m.11st.co.kr",
+    "cdn-promo.11st.co.kr",
+    "static.011st.com",
+    "assets.011st.com",
+    "action.adoffice.11st.co.kr",
+    "promo.11st.co.kr",
+    "s.011st.com",
+    "plan.11st.co.kr",
+    "i.011st.com",
+    "011st.com",
+    "11st.co.kr"
+  ]
+}
