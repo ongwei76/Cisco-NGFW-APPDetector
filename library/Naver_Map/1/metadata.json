@@ -1,0 +1,24 @@
+{
+  "app_name": "Naver_Map",
+  "version": 1,
+  "lua_path": "library/Naver_Map/1/Naver_Map.lua",
+  "sha256": "fe0e61f53d358ddcc9ac2e625d994178832c70d9840eb328f75df294e1584a3b",
+  "size": 1355,
+  "nickname": "NGFW Maintainer",
+  "fmc_version": "10.0.1",
+  "tool_version": "1.1.1",
+  "notes": "Android app · South Korea market top 50 / 安卓应用 · 韩国市场 Top 50：NAVER Map (네이버지도) Android（com.nhn.android.nmap）。安卓模拟器 API 34 + adb root tcpdump 采集；规则：map.naver.com / maps-service.pstatic.net。FMC 10.0.1 实测命中 30 条。",
+  "review_note": "Android app, South Korea market top 50 batch: FMC 10.0.1 verified",
+  "category": "travel",
+  "risk": 2,
+  "business_relevance": 2,
+  "submitted_at": "2026-12-08T14:42:15+00:00",
+  "published_at": "2026-12-08T15:47:45+00:00",
+  "host_patterns": [
+    "maps-service.pstatic.net",
+    "pages.map.naver.com",
+    "directions.map.naver.com",
+    "webview-sdk-api.map.naver.com",
+    "map.naver.com"
+  ]
+}
