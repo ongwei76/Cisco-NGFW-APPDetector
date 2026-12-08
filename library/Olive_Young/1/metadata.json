@@ -1,0 +1,25 @@
+{
+  "app_name": "Olive_Young",
+  "version": 1,
+  "lua_path": "library/Olive_Young/1/Olive_Young.lua",
+  "sha256": "8559e62b3b4013248bd958da7db02e2a20fe8dc2f2e7ea9e89ca61b7e95c4388",
+  "size": 1383,
+  "nickname": "NGFW Maintainer",
+  "fmc_version": "10.0.1",
+  "tool_version": "1.1.1",
+  "notes": "Android app · South Korea market top 50 / 安卓应用 · 韩国市场 Top 50：Olive Young (올리브영) Android（com.oliveyoung）。安卓模拟器 API 34 + adb root tcpdump 采集；规则：*.oliveyoung.co.kr。FMC 10.0.1 实测命中 80 条。",
+  "review_note": "Android app, South Korea market top 50 batch: FMC 10.0.1 verified",
+  "category": "shopping",
+  "risk": 2,
+  "business_relevance": 2,
+  "submitted_at": "2026-12-08T14:42:46+00:00",
+  "published_at": "2026-12-08T15:48:15+00:00",
+  "host_patterns": [
+    "m.oliveyoung.co.kr",
+    "cf-static.oliveyoung.co.kr",
+    "image.oliveyoung.co.kr",
+    "waiting.oliveyoung.co.kr",
+    "api.dp.oliveyoung.co.kr",
+    "oliveyoung.co.kr"
+  ]
+}
