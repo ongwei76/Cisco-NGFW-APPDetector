@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-08T15:48:47+00:00",
+  "updated_at": "2026-12-08T15:48:56+00:00",
   "entries": [
     {
       "app_name": "AFK_Arena",
@@ -2213,6 +2213,28 @@
         "mmgr.m.qq.com",
         "mmgr.gtimg.com",
         "pmir.m.qq.com"
+      ]
+    },
+    {
+      "app_name": "TMAP",
+      "version": 1,
+      "lua_path": "library/TMAP/1/TMAP.lua",
+      "sha256": "6b41c24f1217f1034a6798a211e4b9c1c272f984e44293ad9a5c446273865d65",
+      "size": 1267,
+      "nickname": "NGFW Maintainer",
+      "fmc_version": "10.0.1",
+      "tool_version": "1.1.1",
+      "notes": "Android app · South Korea market top 50 / 安卓应用 · 韩国市场 Top 50：TMAP (티맵) Android（com.skt.tmap.ku）。安卓模拟器 API 34 + adb root tcpdump 采集；规则：*.tmobiapi.com。FMC 10.0.1 实测命中 4 条。",
+      "review_note": "Android app, South Korea market top 50 batch: FMC 10.0.1 verified",
+      "category": "travel",
+      "risk": 2,
+      "business_relevance": 2,
+      "submitted_at": "2026-12-08T14:43:27+00:00",
+      "published_at": "2026-12-08T15:48:56+00:00",
+      "host_patterns": [
+        "frontman.tmobiapi.com",
+        "tmap-channel.tmobiapi.com",
+        "tmobiapi.com"
       ]
     },
     {
