@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-08T15:46:31+00:00",
+  "updated_at": "2026-12-08T15:46:39+00:00",
   "entries": [
     {
       "app_name": "AFK_Arena",
@@ -1122,6 +1122,26 @@
         "l36-lb.necdn.leihuo.netease.com",
         "89374ltw.crcn.loveota.com",
         "89374ltw.cscn.loveota.com"
+      ]
+    },
+    {
+      "app_name": "Kakao_T",
+      "version": 1,
+      "lua_path": "library/Kakao_T/1/Kakao_T.lua",
+      "sha256": "4cfbc0ca063cdfae3a13c371272753fa1a694b39185a94610e4b93d7f9c178a6",
+      "size": 1212,
+      "nickname": "NGFW Maintainer",
+      "fmc_version": "10.0.1",
+      "tool_version": "1.1.1",
+      "notes": "Android app · South Korea market top 50 / 安卓应用 · 韩国市场 Top 50：Kakao T (카카오 T) Android（com.kakao.taxi）。安卓模拟器 API 34 + adb root tcpdump 采集；规则：t.kakao.com。FMC 10.0.1 实测命中 6 条。",
+      "review_note": "Android app, South Korea market top 50 batch: FMC 10.0.1 verified",
+      "category": "travel",
+      "risk": 2,
+      "business_relevance": 2,
+      "submitted_at": "2026-12-08T14:41:10+00:00",
+      "published_at": "2026-12-08T15:46:39+00:00",
+      "host_patterns": [
+        "t.kakao.com"
       ]
     },
     {
