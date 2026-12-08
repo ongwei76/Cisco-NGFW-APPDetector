@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-08T15:48:15+00:00",
+  "updated_at": "2026-12-08T15:48:24+00:00",
   "entries": [
     {
       "app_name": "AFK_Arena",
@@ -1773,6 +1773,27 @@
       "host_patterns": [
         "api.openrice.com",
         "openrice.com"
+      ]
+    },
+    {
+      "app_name": "PASS_SKT",
+      "version": 1,
+      "lua_path": "library/PASS_SKT/1/PASS_SKT.lua",
+      "sha256": "d3bad383ef07b310008d0bef9c796fd7beef3df5924541f01311c0eabccd8a32",
+      "size": 1239,
+      "nickname": "NGFW Maintainer",
+      "fmc_version": "10.0.1",
+      "tool_version": "1.1.1",
+      "notes": "Android app · South Korea market top 50 / 安卓应用 · 韩国市场 Top 50：PASS by SKT Android（com.sktelecom.tauth）。安卓模拟器 API 34 + adb root tcpdump 采集；规则：*.tauth.net。FMC 10.0.1 实测命中 6 条。",
+      "review_note": "Android app, South Korea market top 50 batch: FMC 10.0.1 verified",
+      "category": "security management",
+      "risk": 2,
+      "business_relevance": 2,
+      "submitted_at": "2026-12-08T14:42:54+00:00",
+      "published_at": "2026-12-08T15:48:24+00:00",
+      "host_patterns": [
+        "www.tauth.net",
+        "tauth.net"
       ]
     },
     {
