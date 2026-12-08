@@ -1,0 +1,25 @@
+{
+  "app_name": "STOVE",
+  "version": 1,
+  "lua_path": "library/STOVE/1/STOVE.lua",
+  "sha256": "f9e40402c6e074545c97236167cb5e03838f718ecc7190bbca9d0dcba06e482e",
+  "size": 1359,
+  "nickname": "NGFW Maintainer",
+  "fmc_version": "10.0.1",
+  "tool_version": "1.1.1",
+  "notes": "Windows desktop app · South Korea market top 30 / Windows 桌面应用 · 韩国市场 Top 30：STOVE client Windows 桌面客户端（进程 STOVE.exe）。Windows 10 VM 上运行，App Detector 进程关联采集；规则：*.onstove.com/*.sginfra.net。FMC 10.0.1 实测命中 5 条。",
+  "review_note": "Windows desktop app, South Korea market top 30 batch: FMC 10.0.1 verified",
+  "category": "gaming",
+  "risk": 2,
+  "business_relevance": 2,
+  "submitted_at": "2026-12-08T14:44:21+00:00",
+  "published_at": "2026-12-08T15:49:50+00:00",
+  "host_patterns": [
+    "api.onstove.com",
+    "latency-map-tokyo-s3-dsa.sginfra.net",
+    "latency-map-tokyo-s3-cf.sginfra.net",
+    "latency-map-tokyo.sginfra.net",
+    "onstove.com",
+    "sginfra.net"
+  ]
+}
