@@ -187,6 +187,19 @@ cd ../NGFW_appdetector/ai_workflow/pipeline/sg && $PY publish50.py AppA AppB ...
 ### 4.11 收尾
 停 8899 和 maintainer；`MARKET=sg PYTHONPATH=../pipeline $PY clean.py`（卸载 App、停模拟器）；需要时删 VM 上的 `E:\android\apk<m>`；清空 `work/<m>/`；`labctl release`；在 `runs/<yyyy-mm>_<m>/` 写交接（结果、坑、下次要改的）。
 
+### 4.12 Windows 桌面 App（模式 A 批量版，2026-12 新增）
+```bash
+cd pipeline   # 市场目录 pipeline/<m>_desktop/，desktop_apps.json 写安装包地址、静默参数、进程名、FMC 内置名
+PYTHONPATH=. $PY -c "import winui; print(winui.deploy())"     # 会话 1 的 UI 代理（计划任务 ngfwui）
+PYTHONPATH=. $PY desk.py fetch <mac_ip>                     # 安装包 -> VM E:\desk\inst（Mac http.server :8899）
+PYTHONPATH=. $PY desk.py install                            # 在用户桌面会话里安装；留意许可协议/向导弹窗
+SECS=150 PYTHONPATH=. $PY desk.py capture                   # App Detector 采集（不按进程过滤），只保留该 App 各 exe 的样本
+PYTHONPATH=. $PY desk.py gen App root1,root2               # 用 App 自有域名生成 Lua
+CUSTOM=1 PYTHONPATH=. $PY desk.py verify App ...            # 重新运行，Web App = Lua 名的样本数即命中
+cd ../apk_tools && MARKET_DIR=<m>_desktop $PY build_ev_desktop.py
+```
+安装程序的许可协议、系统的同意页面，点之前要用户授权。需要登录的 App（即时通讯、网盘、HTS）登录前通常没有可识别的流量。
+
 ---
 
 ## 5. Lua 生成规则
@@ -264,6 +277,12 @@ cd ../NGFW_appdetector/ai_workflow/pipeline/sg && $PY publish50.py AppA AppB ...
 | Windows 与 FMC 时钟偏差 | 用 FMC HTTP `Date` 头校准（App Detector 内置） |
 | PowerShell 路径写在 `python -c` 字符串里被转义 | 写成脚本文件，用 raw string |
 | `stop_bash` 不一定杀掉子 Python 进程 | `ps` 查 PID 后 kill |
+| 模拟器僵死：adb 列为 device 但所有 shell 调用都卡住 | `emu.ensure()` 现在带超时探测，并重启 adb 和 qemu |
+| 一个卡住的 `adb install-multiple` 会阻塞后面所有安装 | `cap.py` 超时后杀掉它 |
+| tcpdump 抓整台设备，后台 App 的流量会混进来 | `cap.py`/`gverify.py` 抓包前先停掉其他第三方 App |
+| 经 WinRM 启动的安装程序/GUI 在会话 0（没有桌面、没有用户代理设置） | 用 `winui.py`（会话 1 代理）；WinRM 写大文件要分块 |
+| 桌面 App 通过启动器/更新器/WebView 子进程联网，而不是主 exe | `desk.py` 不按进程过滤采集，保留安装目录下所有 exe 的样本 |
+| Mac 磁盘被 APK 占满 | `vmfetch.py --move`：VM 副本一致后删掉本地 zip |
 | macOS 自带的 Vision OCR（pyobjc）大量调用后会静默返回空结果（`e5rtError`），导致脱敏漏图 | 用 `redact_deck.py`（RapidOCR，结果稳定），一定跑 `--verify`，并人工看总览图 |
 
 ---
@@ -282,6 +301,8 @@ cd ../NGFW_appdetector/ai_workflow/pipeline/sg && $PY publish50.py AppA AppB ...
 | `android_winrm.py` | 执行一个 PowerShell 脚本文件 |
 | `android_esxi_probe.py` / `android_esxi_reconfig.py` | 只读查看 / 调整 VM 资源（调整需用户同意并 `labctl change esxi`） |
 | `fmc_odp_grep.py` | SSH 到 FMC 查 ODP 内置规则里是否已有某域名 |
+| `winui.py` / `vm_ui_agent.py` | VM 会话 1 的 UI 代理：启动程序、点击、按键、窗口列表、截图 |
+| `desk.py` | Windows 桌面轮次：下载、安装、采集、生成、验证、卸载 |
 | `new_market.sh` | 以 `hk/` 为模板新建一轮目录 |
 | `hk/` | **完整的一轮模板**：`cap.py` `gverify.py` `app_ncap.py` `emu.py` `run_emu.ps1` `fmc50.py` `gen.sh` `sni.py` `publish50.py` + `market.json` `apps.py` `results.py` `pkgs/meta/builtin/info.json` |
 | `games/` | 手游轮次的抓包脚本和模拟器启动脚本 |
@@ -301,6 +322,7 @@ cd ../NGFW_appdetector/ai_workflow/pipeline/sg && $PY publish50.py AppA AppB ...
 | `build_ev.py` | 生成 `evidence/apps.json` 和裁剪后的截图 |
 | `putlua.py` | Lua 传到 VM 供发布 |
 | `clean.py` | 卸载 App、停模拟器 |
+| `build_ev_desktop.py` | 生成 Windows 桌面轮次的证据 `apps.json` |
 | `redact_deck.py` / `contact_sheets.py` | 生成 PPT 的脱敏公开副本（RapidOCR），并把改过的图片拼成总览图供人工检查 |
 
 > `mkjson.py`、`arm64alt.py`、`vmfetch.py`、`new_market.sh` 和参数化改动是 2026-11-26 整理时新增的：前两者已离线测试，`vmfetch.py` 尚未在 lab 上跑过，首次使用请留意。
@@ -319,7 +341,8 @@ cd ../NGFW_appdetector/ai_workflow/pipeline/sg && $PY publish50.py AppA AppB ...
 | 中国安卓 51–100 | 2026-11-15 | B | 14 内置、1 库中已有、18 个新 Lua、17 个失败 | [安卓Top100App验证证据](./presentation/verification_decks/安卓Top100App验证证据.pdf) |
 | 安卓手游 Top30 | 2026-11-16 | B | 13 个新 Lua、17 个失败 | [安卓Top30手游验证证据](./presentation/verification_decks/安卓Top30手游验证证据.pdf) |
 | Go Lua Importer | 2026-11 | — | 导入+激活约 100 秒生效，Snort 3 不重启 | `NGFW_lua_importer/` |
-| **香港 Top50** | 2026-11-17 | B | 18 新 Lua、15 内置、2 识别为母应用、1 不做、14 失败 | [HK_Top50_Android_Verification_EN](./presentation/verification_decks/HK_Top50_Android_Verification_EN.pdf) · `runs/2026-11_hk/` |
+| 香港 Top50 | 2026-11-17 | B | 18 新 Lua、15 内置、2 识别为母应用、1 不做、14 失败 | [HK_Top50_Android_Verification_EN](./presentation/verification_decks/HK_Top50_Android_Verification_EN.pdf) · `runs/2026-11_hk/` |
+| **韩国 Top50 安卓 + Top30 Windows 桌面** | 2026-12-08 | B + A | 安卓：25 新 Lua、14 内置、2 母应用、1 不做、8 失败 · 桌面：4 新 Lua、8 内置、18 未识别 | `runs/2026-12_kr/` |
 
 更早阶段的详细经验见 `history/checkpoints_001-046_digest.md`。
 

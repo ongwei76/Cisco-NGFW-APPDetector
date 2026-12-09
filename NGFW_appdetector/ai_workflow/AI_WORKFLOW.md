@@ -188,6 +188,19 @@ cd ../NGFW_appdetector/ai_workflow/pipeline/sg && $PY publish50.py AppA AppB ...
 ### 4.11 Wrap-up
 Stop 8899 and the maintainer; `MARKET=sg PYTHONPATH=../pipeline $PY clean.py` (uninstall apps, stop the emulator); delete `E:\android\apk<m>` on the VM if needed; empty `work/<m>/`; `labctl release`; write a handoff in `runs/<yyyy-mm>_<m>/` (results, pitfalls, what to change next time).
 
+### 4.12 Windows desktop apps (mode A, batch) — added 2026-12
+```bash
+cd pipeline   # market dir pipeline/<m>_desktop/ with desktop_apps.json (installer url, silent args, process names, fmc_builtin)
+PYTHONPATH=. $PY -c "import winui; print(winui.deploy())"     # session-1 UI agent (scheduled task ngfwui)
+PYTHONPATH=. $PY desk.py fetch <mac_ip>                     # installers -> VM E:\desk\inst (Mac http.server :8899)
+PYTHONPATH=. $PY desk.py install                            # installs in the user's desktop session; watch for EULA/wizard dialogs
+SECS=150 PYTHONPATH=. $PY desk.py capture                   # App Detector capture (no process filter) -> keep samples of the app's exes
+PYTHONPATH=. $PY desk.py gen App root1,root2               # Lua from the app's own hosts
+CUSTOM=1 PYTHONPATH=. $PY desk.py verify App ...            # re-run; hits = samples with Web App = Lua name
+cd ../apk_tools && MARKET_DIR=<m>_desktop $PY build_ev_desktop.py
+```
+Installer EULAs and OS consent pages need the user's approval before clicking. Login-only apps (messengers, cloud drives, HTS) usually produce no identifiable traffic before login.
+
 ---
 
 ## 5. Lua generation rules
@@ -265,6 +278,12 @@ Other statuses:
 | Clock skew between Windows and FMC | Calibrate with FMC's HTTP `Date` header (built into App Detector) |
 | PowerShell paths inside `python -c` strings get escaped | Write a script file with raw strings |
 | `stop_bash` may not kill child Python processes | Find the PID with `ps` and kill it |
+| Zombie emulator: listed as `device` but every shell call hangs | `emu.ensure()` now probes with timeouts and restarts adb + qemu |
+| One hung `adb install-multiple` blocks all following installs | `cap.py` kills it on timeout |
+| tcpdump captures the whole device, so background apps leak into a capture | `cap.py`/`gverify.py` force-stop all other third-party apps first |
+| GUI/installer processes started over WinRM run in session 0 (no desktop, no user proxy) | Use `winui.py` (session-1 agent); chunk large WinRM file writes |
+| Desktop apps talk through launchers/updaters/web helpers, not the main exe | `desk.py` captures unfiltered and keeps samples of every exe under the install folder |
+| Mac disk fills up with APKs | `vmfetch.py --move` deletes each zip after the VM copy matches |
 | macOS Vision OCR (pyobjc) silently returned empty results after heavy use (`e5rtError`), so redaction missed images | Use `redact_deck.py` (RapidOCR, deterministic), always run `--verify`, and look at the contact sheets |
 
 ---
@@ -283,6 +302,8 @@ Other statuses:
 | `android_winrm.py` | Run a PowerShell script file on the VM |
 | `android_esxi_probe.py` / `android_esxi_reconfig.py` | Read-only view / change VM resources (changes need the user's OK and `labctl change esxi`) |
 | `fmc_odp_grep.py` | SSH to FMC and check whether a domain already appears in built-in ODP rules |
+| `winui.py` / `vm_ui_agent.py` | Session-1 UI agent on the VM: launch, click, keys, window list, screenshots |
+| `desk.py` | Windows desktop round: fetch, install, capture, gen, verify, uninstall |
 | `new_market.sh` | Create a new round folder from the `hk/` template |
 | `hk/` | **A complete round template**: `cap.py` `gverify.py` `app_ncap.py` `emu.py` `run_emu.ps1` `fmc50.py` `gen.sh` `sni.py` `publish50.py` + `market.json` `apps.py` `results.py` `pkgs/meta/builtin/info.json` |
 | `games/` | Capture script and emulator launcher from the games round |
@@ -302,6 +323,7 @@ Other statuses:
 | `build_ev.py` | Builds `evidence/apps.json` and cropped screenshots |
 | `putlua.py` | Copy Lua to the VM for publishing |
 | `clean.py` | Uninstall apps, stop the emulator |
+| `build_ev_desktop.py` | Evidence `apps.json` for a Windows desktop round |
 | `redact_deck.py` / `contact_sheets.py` | Redacted public copy of a deck (RapidOCR) and contact sheets of the changed images for review |
 
 > `mkjson.py`, `arm64alt.py`, `vmfetch.py`, `new_market.sh` and the parameterization were added on 2026-11-26. The first two were tested offline; `vmfetch.py` has not run on the lab yet, so watch it on first use.
@@ -320,7 +342,8 @@ Other statuses:
 | China Android 51–100 | 2026-11-15 | B | 14 built-in, 1 already in library, 18 new Lua, 17 failed | [安卓Top100App验证证据](./presentation/verification_decks/安卓Top100App验证证据.pdf) |
 | Android games top 30 | 2026-11-16 | B | 13 new Lua, 17 failed | [安卓Top30手游验证证据](./presentation/verification_decks/安卓Top30手游验证证据.pdf) |
 | Go Lua Importer | 2026-11 | — | Import + activation effective in about 100 s, Snort 3 not restarted | `NGFW_lua_importer/` |
-| **Hong Kong top 50** | 2026-11-17 | B | 18 new Lua, 15 built-in, 2 identified as parent, 1 no Lua, 14 failed | [HK_Top50_Android_Verification_EN](./presentation/verification_decks/HK_Top50_Android_Verification_EN.pdf) · `runs/2026-11_hk/` |
+| Hong Kong top 50 | 2026-11-17 | B | 18 new Lua, 15 built-in, 2 identified as parent, 1 no Lua, 14 failed | [HK_Top50_Android_Verification_EN](./presentation/verification_decks/HK_Top50_Android_Verification_EN.pdf) · `runs/2026-11_hk/` |
+| **South Korea top 50 Android + top 30 Windows desktop** | 2026-12-08 | B + A | Android: 25 new Lua, 14 built-in, 2 parent, 1 no Lua, 8 failed · Desktop: 4 new Lua, 8 built-in, 18 not identified | `runs/2026-12_kr/` |
 
 Detailed lessons from earlier phases: `history/checkpoints_001-046_digest.md` (Chinese).
 
